@@ -1,5 +1,5 @@
 
-# System
+[Source](https://github.com/Twin1Twin2/Roblox-ECS-Framework/blob/master/src/ECSSystem.lua)
 
 Can be accessed from ECSFramework.System
 
@@ -13,16 +13,16 @@ Can be accessed from ECSFramework.System
 
 ## Properties
 
-### Components : *string* []
+### Components : *string []*
 
 The list of names of components that an entity must have in order to be added to this system.
 If it is empty, EntityAdded and EntityRemoved will not be called as no entities will be added/removed from this system 
 
-### Entities : *ECSEntity* []
+### Entities : *[ECSEntity] []*
 
 The list of entities added to this system
 
-### World : *ECSWorld*
+### World : *[ECSWorld]*
 
 The World this system is registered to
 
@@ -170,3 +170,7 @@ end
 
 return MySystem.new()   --returns a Singleton of this System
 ```
+
+[ECSComponent]: https://github.com/Twin1Twin2/Roblox-ECS-Framework/wiki/Component
+[ECSEntity]: https://github.com/Twin1Twin2/Roblox-ECS-Framework/wiki/Entity
+[ECSWorld]: https://github.com/Twin1Twin2/Roblox-ECS-Framework/wiki/World
