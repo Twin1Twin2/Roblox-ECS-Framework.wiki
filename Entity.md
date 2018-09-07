@@ -55,10 +55,10 @@ An array/table of strings can be passed as the first argument and it will iterat
 
 ### GetComponent ()
 
-Returns: 
+#### Returns: 
 1. *[ECSComponent]*
 
-Arguments:
+#### Arguments:
 1. 'componentName' : *string* 
 
 Returns the component data that is attached to this entity with the name 'componentName'

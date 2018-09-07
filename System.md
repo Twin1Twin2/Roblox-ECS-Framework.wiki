@@ -6,54 +6,93 @@ Can be accessed from ECSFramework.System
 
 ## Constructors
 
-### ECSSystem:Extend ( name : *string* )
+### ECSSystem:Extend()
 
-### ECSSystem.new ( name : *string* )
+#### Arguments
+1. name : *string*
+
+### ECSSystem.new()
+
+#### Arguments
+1. name : *string*
 
 
 ## Properties
 
-### Components : *string []*
+### Components
+
+#### Type:
+- *string []*
 
 The list of names of components that an entity must have in order to be added to this system.
 If it is empty, EntityAdded and EntityRemoved will not be called as no entities will be added/removed from this system 
 
-### Entities : *[ECSEntity] []*
+### Entities
+
+#### Type:
+- *[ECSEntity] []*
 
 The list of entities added to this system
 
-### World : *[ECSWorld]*
+### World
+
+#### Type:
+- *[ECSWorld]*
 
 The World this system is registered to
 
-### SystemName : *string*
+### SystemName
+
+#### Type:
+- *string*
 
 The name of this system
 
-### IsServerSide : *boolean*
+### IsServerSide
+
+#### Type:
+- *boolean*
 
 Tags this system to only be used in a server-side or client-side World
 
-### LockMode : *int*
+### LockMode
+
+#### Type
+- *int*
 
 Prevents entities from being added/removed while this is being updated.
 See SetLockMode(), Update()
 
-### LOCKMODE_OPEN : *const int*
+### LOCKMODE_OPEN
+*static*
+#### Type
+- *const int*
 
 Value is 0
 
-### LOCKMODE_LOCKED : *const int*
+### LOCKMODE_LOCKED
+*static*
+#### Type
+- *const int*
 
 Value is 1
 
-### LOCKMODE_ERROR : *const int*
+### LOCKMODE_ERROR
+*static*
+#### Type
+- *const int*
 
 Value is 2
 
 ## Methods
 
-### SetLockMode ( 'newLockMode' : *unsigned int* ) : *void*
+### SetLockMode
+
+#### Returns:
+0. *void*
+
+#### Arguments:
+1. 'newLockMode' : *unsigned int*
 
 Sets the LockMode for this system.
 See LockMode
@@ -61,22 +100,46 @@ See LockMode
 
 ## Callbacks
 
-### Initialize (  ) : *void*
+### Initialize ()
+
+#### Returns:
+0. *void*
+
+#### Arguments:
+0. *None*
 
 Called when the system is initialized
 
 
-### EntityAdded ( 'entity' : *ECSEntity* ) : *void*
+### EntityAdded ()
+
+#### Returns:
+0. *void*
+
+#### Arguments:
+1. 'entity' : *ECSEntity*
 
 Called when an entity is added to this system
 
 
-### EntityRemoved (  ) : *void*
+### EntityRemoved ()
+
+#### Returns:
+0. *void*
+
+#### Arguments:
+0. *None*
 
 Called when an entity is removed from this system
 
 
-### Update ( 'stepped' : *unsigned double* ) : *void*
+### Update ()
+
+#### Returns:
+0. *void*
+
+#### Arguments:
+1. 'stepped' : *unsigned double*
 
 Called whenever this system is updated.
 See ECSEngineConfiguration for how to setup system updating.
@@ -87,13 +150,13 @@ See ECSEngineConfiguration for how to setup system updating.
 Example of creating a System.
 
 ```lua
---ModuleScript
+-- ModuleScript
 
 local ECSFramework = require(--[[path to Roblox ECS Framework]])
 
 local MySystem = ECSFramework.System:Extend("MySystem")
 
---Setting the Components a Entity must have in order to be added to this system
+-- Setting the Components a Entity must have in order to be added to this system
 MySystem.Components = {
     "MyComponent";
 }
@@ -119,7 +182,7 @@ function MySystem:EntityRemoved(entity)
     print("Entity was removed! Value =", value)
 end
 
---Attaching a new method to this System
+-- Attaching a new method to this System
 function MySystem:UpdateEntity(entity, stepped)
     local myComponent = entity:GetComponent("MyComponent")
     local value = myComponent.Value
@@ -141,7 +204,7 @@ return MySystem
 You can also create a System by extending it using inheritance.
 
 ```lua
---ModuleScript
+-- ModuleScript
 
 local ECSFramework = require(--[[path to Roblox ECS Framework]])
 local ECSSystem = ECSFramework.System
@@ -150,9 +213,9 @@ local MySystem = {}
 MySystem.__index = MySystem
 setmetatable(MySystem, ECSSystem)
 
-
+-- Example of overriding one of the callbacks
 function MySystem:Update(stepped)
-    --example of overriding one of the callbacks
+    -- body
 end
 
 
@@ -168,7 +231,7 @@ function MySystem.new()
 end
 
 
-return MySystem.new()   --returns a Singleton of this System
+return MySystem.new()   -- returns a Singleton of this System
 ```
 
 [ECSComponent]: https://github.com/Twin1Twin2/Roblox-ECS-Framework/wiki/Component
