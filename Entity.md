@@ -11,37 +11,75 @@ Ways of creating an entity:
 
 ## Properties
 
-### Instance : *[Instance]*
+### Instance
 
-The Roblox Instance attached to this class
+#### Type
+    - *[Instance]*
 
+The Roblox Instance attached to this class.
+Every entity has an Instance by default. The default Instance is an empty Model
 
 ### World : *[ECSWorld]*
+
+#### Type
+    - *[ECSWorld]*
 
 The world this entity is registerd to
 
 
 ## Methods
 
-### HasComponent ( 'componentName' : *string* ) : *boolean*
+### HasComponent
+
+#### Returns:
+    - *boolean*
+
+#### Arguments:
+    1. 'componentName' : *string*
 
 Returns whether an entity has a certain component with the name 'componentName'
 
-### HasComponents ( ... : *string* ) : *boolean*
-### HasComponents ( componentNames : *string []* ) : *boolean*
+### HasComponents
+
+#### Returns:
+    - *boolean*
+
+#### Arguments:
+    1. ... : *string*
+
+    1. componentNames : *string []*
+
 
 Returns whether an entity has all the components in a list.
 An array/table of strings can be passed as the first argument and it will iterate through that list.
 
-### GetComponent ( 'componentName' : *string* ) : *[ECSComponent]*
+### GetComponent 
+
+Returns: 
+    - *[ECSComponent]*
+
+Arguments:
+    1. 'componentName' : *string* 
 
 Returns the component data that is attached to this entity with the name 'componentName'
 
-### ContainsInstance ( 'instance' : *[Instance]* ) : *boolean*
+### ContainsInstance 
+
+#### Returns:
+    - *boolean*
+
+#### Arguments:
+    1. 'instance' : *[Instance]*
 
 Returns whether the instance attached to this entity is or is the ancestor of *Instance* 'instance'
 
 ### RemoveSelf (  )
+
+#### Returns:
+    - void
+
+#### Arguments:
+    *None*
 
 Removes this entity from the world.
 Similar to [ECSWorld]:RemoveEntity( 'entity' : *ECSEntity* )
