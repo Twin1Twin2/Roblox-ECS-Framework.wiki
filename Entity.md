@@ -14,7 +14,7 @@ Ways of creating an entity:
 ### Instance
 
 #### Type
-    - *[Instance]*
+- *[Instance]*
 
 The Roblox Instance attached to this class.
 Every entity has an Instance by default. The default Instance is an empty Model
@@ -29,7 +29,7 @@ The world this entity is registerd to
 
 ## Methods
 
-### HasComponent
+### HasComponent ()
 
 #### Returns:
 - *boolean*
@@ -39,44 +39,44 @@ The world this entity is registerd to
 
 Returns whether an entity has a certain component with the name 'componentName'
 
-### HasComponents
+### HasComponents ()
 
 #### Returns:
-- *boolean*
+1. *boolean*
 
 #### Arguments:
 1. ... : *string*
 
-1. componentNames : *string []*
-
+*Alternate*
+1. 'componentNames' : *string []*
 
 Returns whether an entity has all the components in a list.
 An array/table of strings can be passed as the first argument and it will iterate through that list.
 
-### GetComponent 
+### GetComponent ()
 
 Returns: 
-- *[ECSComponent]*
+1. *[ECSComponent]*
 
 Arguments:
 1. 'componentName' : *string* 
 
 Returns the component data that is attached to this entity with the name 'componentName'
 
-### ContainsInstance 
+### ContainsInstance ()
 
 #### Returns:
-- *boolean*
+1. *boolean*
 
 #### Arguments:
 1. 'instance' : *[Instance]*
 
 Returns whether the instance attached to this entity is or is the ancestor of *Instance* 'instance'
 
-### RemoveSelf (  )
+### RemoveSelf ()
 
 #### Returns:
-- *void*
+0. *void*
 
 #### Arguments:
 0. *None*
